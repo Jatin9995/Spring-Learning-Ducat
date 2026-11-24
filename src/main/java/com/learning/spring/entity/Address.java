@@ -1,16 +1,21 @@
 package com.learning.spring.entity;
 
-public class Address {
+import org.springframework.stereotype.Component;
+
+@Component(value = "add1")
+public class Address implements EAddress {
 
     private String city, state;
 
     public Address() {
-        super();
+        city = "Noida";
+        state = "UP";
     }
 
     public Address(String city, String state) {
         this.city = city;
         this.state = state;
+        System.out.println("default constructor called");
 
     }
 

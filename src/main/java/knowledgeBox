@@ -24,5 +24,167 @@ Metadata dene ke 2 tareeke hain:
 IOC container ka naam hai "ApplicationContext". ApplicationContext Spring IOC Container ka advanced implementation hai jo beans ko create, configure aur manage karta hai.
 ApplicationContext context = new ClassPathXmlApplicationContext("beans.xml");
 
+collection dependency
+-----------------------
+List ka hum use kr sakte hai xml file me multiple value iject karne k liye.
 
+ <bean name="add1" class="com.learning.spring.entity.Address">
+    <property name="city" value="Noida"/>
+    <property name="state" value="UP"/>
+    </bean>
+
+    Bean k andar property tag use karna matlab ki setters call ho rahe hai. islye waha value de hai keys ki taaki getter se value fetch kr sake.
+
+
+There are many key differences between constructor injection and setter injection.
+1. Partial dependency: can be injected using setter injection but it is not possible by constructor. Suppose there are 3 properties in a class, having 3 arg constructor and setters methods. In such case, if you want to pass information for only one property, it is possible by setter method only.
+2. Overriding: Setter injection overrides the constructor injection. If we use both constructor and setter injection, IOC container will use the setter injection.
+3. Changes: We can easily change the value by setter injection. It doesn't create a new bean instance always like constructor. So setter injection is flexible than constructor injection.
+
+Autowiring:
+----------
+Spring me Autowiring ka use dependencies ko automatically inject karne ke liye hota hai. Matlab hume manually <property> ya object reference set nahi karna padta. Spring khud required object ko connect kar deta hai.
+Important Points:
+-----------------
+Dependency automatically inject ho jati hai.
+Internally Spring setter injection ya constructor injection use karta hai.
+Autowiring primitive types (int, double, etc.) aur String values ke liye nahi hoti.
+Ye sirf object references ke liye kaam karti hai.
+@Autowired field ko inject nahi karta, dependency ko inject karta hai. Dependency field, constructor parameter ya setter parameter kisi bhi form me ho sakti hai.
+✅ Advantage:
+ Code kam likhna padta hai kyunki dependencies manually configure nahi karni padti.
+
+Dependency Field me injection:
+ @Autowired // Address ki dependency Employee me inject ki hai @Autowired annotation se
+    private Address address;
+
+Dependency setter me injection:
+ @Autowired // autowiring k through dependency inject kr rahe hai setter parameter me
+    public void setAddress(Address address) {
+        this.address = address;
+    }
+
+
+
+
+1. byName
+The byName mode injects the object dependency according to name of the bean. In such case, property name and bean name must be same. It internally calls setter method.
+2. byType
+The byType mode injects the object dependency according to type. So property name and bean name can be different. It internally calls setter method.
+3. byConstructor
+The constructor mode injects the dependency by calling the constructor of the class. It calls the constructor having large number of parameters.
+
+scope="prototype"
+----------------
+By default Spring bean ka scope singleton hota hai, yani poori application me sirf 1 object banta hai.
+Agar tum:
+<bean id="student" class="com.jatin.Student" scope="prototype"/>
+use karte ho, to har baar bean mangaoge to naya object create hoga.
+✅ Prototype = Every request par new object
+ ✅ Singleton = Same object repeatedly
+
+
+ ---------------Spring Annotations------------------------
+
+ @Component Spring ko batata hai ki ye class ek bean hai aur Spring IOC Container ko iska object (bean) create aur manage karna hai.
+ Jis class par @Component lagta hai, us class ka object hume manually new karke nahi banana padta. Spring khud uska bean create karke container me rakh deta hai.
+
+ Without @Component:
+Address address = new Address();
+Employee employee = new Employee();
+
+With @Component:
+@Component
+public class Address {
+
+}
+Ab Spring object khud banayega.
+Aur agar kisi class ko Address chahiye:
+@Component
+public class Employee {
+
+    @Autowired
+    private Address address;
+}
+To Spring automatically Address bean inject kar dega.
+
+
+By default, Spring assigns the bean name same as the class name with the first letter in lowercase. We can provide a custom bean name using the value attribute of @Component.
+iska use tab hoga jab same name k 2 bean honge. taaki custom name deke bifuricate kr sake.
+@Component("myBean")
+public class Address {
+
+}
+
+
+
+	ApplicationContext ioc = new AnnotationConfigApplicationContext("com.learning.spring");
+		Employee e1 = ioc.getBean("employee", Employee.class);
+		// e1.setName("Kavita"); //agar e1 object k parameter ki value change karni ho
+		// to. setname ya address call karke kr sakte hai. same with below objects
+		Employee e2 = ioc.getBean("employee", Employee.class);
+		Employee e3 = ioc.getBean("employee", Employee.class);
+		// employee jo name rakha hai wo Employee class ka hai. By default, Spring
+		// assigns the bean name same as the class name with the first letter in
+		// lowercase.
+		
+		System.out.println(e1);
+		System.out.println(e2);
+		System.out.println(e3);
+
+@Component
+// @Scope(value = "prototype") //scope use karne se har bar call karne pe new
+// bean create hota hai
+
+
+@Primary
+Use @Primary to give higher preference to a bean when there are multiple beans of the same type.
+The @Primary annotation may be used on any class directly or indirectly annotated with @Component or on factory methods annotated with @Bean.
+
+1. @Controller
+Definition
+
+@Controller Spring ko batata hai ki ye class Controller Layer ka part hai.
+
+Controller ka kaam hota hai:
+
+User se request lena
+Service class ko call karna
+Response ya view return karna
+
+
+2. @Service
+Definition
+
+@Service business logic wali classes ke liye use hota hai.
+
+Yahaan actual calculation, validation, processing hoti hai.
+
+3. @Repository
+Definition
+
+@Repository Database layer ko represent karta hai.
+
+Ye class database se:
+
+Data save karti hai
+Data fetch karti hai
+Data update karti hai
+Data delete karti hai
+
+4. @Configuration
+Definition
+
+@Configuration batata hai ki ye class Spring ki configuration class hai.
+
+Is class ke andar hum manually beans create kar sakte hain.
+
+
+Easy Trick Yaad Rakhne Ke Liye
+@Controller   → Request Handle Karega
+@Service      → Logic Lagayega
+@Repository   → Database Se Baat Karega
+@Configuration→ Bean Banayega
+
+Ye 4 annotations Spring applications me sabse zyada use hote hain aur practically har Spring Boot project me milenge.
 
