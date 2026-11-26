@@ -188,3 +188,146 @@ Easy Trick Yaad Rakhne Ke Liye
 
 Ye 4 annotations Spring applications me sabse zyada use hote hain aur practically har Spring Boot project me milenge.
 
+
+--------------------------------------------------
+
+Website - Static vs Dynamic (Hinglish Notes)
+Website Kya Hoti Hai?
+Website = Related web pages ka collection.
+Isme text, images, audio, video ho sakte hain.
+Website ka first page = Home Page.
+Har website ka ek unique URL (Web Address) hota hai.
+Website server par host hoti hai aur internet ke through access ki ja sakti hai.
+
+
+Types of Website
+1. Static Website
+
+Definition:
+
+Simple website hoti hai.
+HTML se bani hoti hai.
+Har page ka content fixed rehta hai.
+
+Features:
+
+Data change nahi hota jab tak developer code change na kare.
+Database ki zarurat nahi hoti.
+Banana aur maintain karna easy hai.
+
+Examples:
+
+Portfolio Website
+Company Profile Website
+Personal Resume Website
+
+Yaad Rakho: 👉 "Static = Fixed Content"
+
+2. Dynamic Website
+
+Definition:
+
+Content dynamically change hota hai.
+Database ya CMS (Content Management System) se data aata hai.
+
+Features:
+Database update karo → Website content automatically update ho jayega.
+User ke input ke hisab se different content dikha sakti hai.
+More interactive hoti hai.
+
+Examples:
+Facebook
+Amazon
+Instagram
+Flipkart
+
+Yaad Rakho: 👉 "Dynamic = Changing Content"
+
+
+Interview Point (1 Line)
+Static Website	                 Dynamic Website
+Content fixed hota hai	         Content change ho sakta hai
+Database nahi hota	             Database hota hai
+Fast aur simple	                 More interactive
+HTML based	                     HTML + Server Side Language + Database
+
+
+Cookies	                                      Cache
+User-related information store karti hain	  Website ki files store karta hai
+Login session, preferences, cart data etc.	  Images, CSS, JavaScript, HTML files
+Website ke liye specific hoti hain	          Website ko jaldi load karne ke liye hota hai
+Chhoti size ki hoti hain (KBs)	              Badi size ho sakti hai (MBs/GBs)
+
+
+Server Kya Hota Hai?
+Server ek computer ya software hota hai jo client (user) ki request receive karta hai aur uska response deta hai.
+
+✅ Client = Jo request bhejta hai (Browser, Mobile App)
+✅ Server = Jo request process karta hai aur response deta hai
+
+There are two types of servers:
+1. Web Server
+2. Application Server
+
+Web Server Kya Karta Hai?
+--------------------------
+Sirf web pages serve karta hai.
+Browser
+   ↓
+Web Server
+   ↓
+HTML, CSS, JS
+
+Examples:Apache HTTP Server
+
+Application Server Kya Karta Hai?
+----------------------------------
+Business logic execute karta hai.
+
+Browser
+   ↓
+Application Server
+   ↓
+Java Code Execute
+   ↓
+Database
+
+
+Tomcat Kya Hai?
+-----------------
+Apache Tomcat ek Web Server bhi hai aur lightweight Application Server bhi.
+
+Matlab ye:
+✅ Browser se aane wali HTTP requests handle kar sakta hai.
+✅ Java applications (Servlets, JSP, Spring Boot applications) run kar sakta hai.
+
+Tomcat ek aisa software hai jo do roles play kar sakta hai:
+1. Web Server Role
+Agar browser ne koi simple file maangi jaise:
+
+HTML
+CSS
+JavaScript
+Images
+
+to Tomcat directly woh file user ko serve kar deta hai.
+User request karta hai → Tomcat index.html file return kar deta hai.
+Is case me Tomcat Web Server ki tarah kaam kar raha hai.
+
+2. Application Server Role
+Jab request koi business logic execute karne wali ho, tab Tomcat application server ki tarah kaam karta hai.
+
+Example:
+http://localhost:8080/getEmployee/101
+
+Flow:
+Browser > Tomcat > Spring Controller > Service Layer > Repository > Database > Response back
+
+Yahan Tomcat sirf file serve nahi kar raha, balki:
+Spring Controller call kar raha hai
+Service execute kar raha hai
+Database se data fetch karwa raha hai
+Response generate karke user ko bhej raha hai
+
+Isliye yeh Application Server role hai.
+
