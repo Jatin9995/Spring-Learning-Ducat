@@ -1,28 +1,127 @@
-Spring Framework ek Java framework hai jo Java applications ko develop karna easy banata hai.
-Ye mainly IOC (Inversion of Control) aur Dependency Injection (DI) provide karta hai, jisse objects ko manually create aur manage karne ki zarurat nahi padti.
-"Spring Framework ek lightweight Java framework hai jo Dependency Injection aur IOC ke through loosely coupled applications banane me help karta hai."
-Spring me object hum nahi banate. 
-Bean:-Jo object Spring banata aur manage karta hai, usko Bean kehte hain.
+Spring MVC architecture
+----------------------
 
-IOC(Inversion of Control): IOC Container Spring ka manager hai. 
-Ye:
-* Objects (Beans) create karta hai
-* Dependencies inject karta hai. Dependency Injection ke liye IOC Container ko metadata dena padta hai, jo XML configuration ya annotations (@Component, @Autowired) ke through provide kiya ja sakta hai.
-* Beans ko manage karta hai
+Spring MVC ka full form hai Spring Model-View-Controller.
 
-Metadata kya hota hai?
-IOC Container ko batana padta hai ki:   
-* Kaunsi classes Bean hain?
-* Kaunsi dependency inject karni hai?
+1.DispatcherServlet receives the request.
+2.DispatcherServlet dispatches the task of selecting an appropriate controller to HandlerMapping. HandlerMapping selects the controller which is mapped to the incoming request URL and returns the (selected Handler) and Controller to DispatcherServlet.
+3.DispatcherServlet dispatches the task of executing of business logic of Controller to HandlerAdapter.
+4.HandlerAdapter calls the business logic process of Controller.
+5.Controller executes the business logic, sets the processing result in Model and returns the logical name of view to HandlerAdapter.
+6.DispatcherServlet dispatches the task of resolving the View corresponding to the View name to ViewResolver. ViewResolver returns the View mapped to View name.
+7.DispatcherServlet dispatches the rendering process to returned View.
+8. View renders Model data and returns the response.
 
-Ye information hi Metadata kehlati hai.
+Spring MVC ka kaam HTTP Request ko handle karke Response dena hai.
 
-Metadata dene ke 2 tareeke hain:
-1. XML
-2. Annotations
+Step 1: Request aaye DispatcherServlet ke paas
+User:
 
-IOC container ka naam hai "ApplicationContext". ApplicationContext Spring IOC Container ka advanced implementation hai jo beans ko create, configure aur manage karta hai.
-ApplicationContext context = new ClassPathXmlApplicationContext("beans.xml");
+
+/student
+
+hit karta hai.
+
+Sabse pehle request jaati hai: DispatcherServlet ke paas.
+
+Ye Spring MVC ka Front Controller hota hai.
+Isko manager samajh lo.
+
+Step 2: DispatcherServlet HandlerMapping ko poochta hai
+DispatcherServlet bolta hai:
+Bhai iska URL /student hai. Konsa controller handle karega?
+
+HandlerMapping saare mappings check karta hai.
+HandlerMapping bolta hai:
+
+StudentController handle karega.
+
+Step 3: HandlerAdapter
+HandlerAdapter ka kaam
+
+Controller ko call karna.
+
+Simple language me:
+DispatcherServlet khud controller ko call nahi karta.
+HandlerAdapter controller ko execute karta hai.
+HandlerAdapter internally call karega:
+getStudent() method ko.
+
+Step 4: Controller Execute hota hai
+Ab actual controller run hoga.
+
+Controller ka kaam:
+✅ Request lena
+✅ Service ko call karna
+✅ Data Model me rakhna
+✅ View return karna
+
+Service Layer
+Controller
+      ↓
+Service
+      ↓
+Repository
+      ↓
+Database
+
+Controller khud database nahi jayega.
+
+Ye Service ko bolega.
+
+Service me:
+
+✅ Business Logic
+
+✅ Calculations
+
+✅ Validation
+
+✅ Rules
+
+rakhe jaate hain.
+
+Repository Layer
+Repository ka kaam:Database se baat karna
+
+Step 5: Controller View Name return karta hai
+matlab JSP file nahi.
+Sirf logical name.
+
+Step 6: ViewResolver ka kaam
+Ab DispatcherServlet bolta hai:student naam ki view kaha hai?
+ViewResolver actual path banata hai.
+spring.mvc.view.prefix=/WEB-INF/views/
+spring.mvc.view.suffix=.jsp
+Controller ne diya:student
+ViewResolver banayega:/WEB-INF/views/student.jsp
+To ViewResolver ka kaam:Logical Name → Actual View File me convert karna.
+
+Step 7: View Render hoti hai
+Ab student.jsp open hogi.
+Uske paas Model ka data bhi hoga.
+
+
+Step 8: Response Browser ko
+Generated HTML wapas browser ko chali jayegi.
+User ko page dikh jayega.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
